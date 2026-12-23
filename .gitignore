@@ -1,0 +1,9 @@
+# rebuilt locally
+build/
+__pycache__/
+
+# Campo Santo's own files: never commit
+source/
+*.assets
+*.crn
+original-maps-backup/
