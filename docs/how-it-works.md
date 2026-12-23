@@ -33,16 +33,23 @@ These figures leave out the sign boxes. The contour figures also leave out the a
 
 | Step | Script | What it does |
 |---|---|---|
-| 1 | `extract_game_maps.py` | Reads the four maps from your copy of the game. |
+| 1 | `extract_game_maps.py` | Reads the nine maps from your copy of the game. |
 | 2 | `game_version.py` | Puts the game map's paper wear, stamp and handwriting on our map. |
-| 3 | `cache_maps.py` | Redraws the three cache maps in our style. |
-| 4 | `game_mod.py` | Packs the textures and installs them. |
+| 3 | `cache_maps.py` | Redraws the three cache maps that share the main map's style. |
+| 4 | `recolour_cache_maps.py` | Recolours the other five. |
+| 5 | `game_mod.py` | Packs the textures and installs them. |
 
 **The carried map** has exactly the same layout as the published artwork. Dividing one by the other leaves only the paper wear, which is then multiplied over our map.
 
-**The cache maps** are enlarged sections of the same map. `alignment.json` stores where each one sits. The land, water and contours are redrawn at that scale from the layers in `render.py`. Everything else in the original, such as trails, notes, sketches and dirt, is lifted off and laid back on top.
+**The three matching cache maps** (Jonesy Lake and the two Ruby River maps) are enlarged sections of the same map. `alignment.json` stores where each one sits. The land, water and contours are redrawn at that scale from the layers in `render.py`. Everything else in the original, such as trails, notes, sketches and dirt, is lifted off and laid back on top.
 
 To work out the alignment again, run `find_cache_maps.py` for a rough position and `align_cache_maps.py` to refine it. The rough values are entered by hand in the second script. You only need this if you add another map.
+
+**The other five** have their own drawings that don't line up with the main map, so nothing is taken from it. Each map is sorted into walkable ground and rock from its own colours, then given the new ones. Thin contour lines are turned brown, and everything else drawn on the map is laid back on top.
+
+Thunder Cap and Five Mile Creek have paper too uneven to sort automatically. Their outlines are traced by hand in `traced_outlines.py`, and the script moves each line to the nearest real edge.
+
+At least 99.7% of the dark ink on each of the five originals is still clearly visible in the new version.
 
 ## The game files
 
@@ -51,7 +58,18 @@ The maps are ordinary textures in two Unity files under `firewatch_Data`:
 | File | Textures |
 |---|---|
 | `sharedassets2.assets` | `map_overview` |
-| `sharedassets29.assets` | `map_cache_lakecreek`, `map_cache_rubyriver`, `map_cache_snobros` |
+| `sharedassets29.assets` | Eight cache maps, listed below |
+
+| Texture | Map |
+|---|---|
+| `map_cache_lakecreek` | Jonesy Lake |
+| `map_cache_snobros` | Ruby River |
+| `map_cache_rubyriver` | Ruby River & Cottonwood Creek |
+| `map_cache_towerhub` | Wapiti Wheel |
+| `map_cache_backcountry` | Mule Point |
+| `map_cache_wirehike` | Beartooth Point |
+| `map_cache_cave` | Thunder Cap |
+| `map_cache_teencamp` | Five Mile Creek |
 
 - **Cache maps** are DXT1 textures and are overwritten in place at the same size.
 - **`map_overview`** is stored in Crunch-compressed form. The replacement is plain DXT1, so it is added to the end of the file and the file's index is pointed at it.

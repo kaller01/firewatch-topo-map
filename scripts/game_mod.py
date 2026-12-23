@@ -12,7 +12,8 @@ from unity_assets import game_folder, objects, find_texture, undxt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX, PATCHED = os.path.join(ROOT, 'mod', 'textures'), os.path.join(ROOT, 'build', 'patched')
 MAPS = {'sharedassets2.assets': ['map_overview'],
-        'sharedassets29.assets': ['map_cache_lakecreek', 'map_cache_rubyriver', 'map_cache_snobros']}
+        'sharedassets29.assets': ['map_cache_lakecreek', 'map_cache_rubyriver', 'map_cache_snobros', 'map_cache_towerhub',
+                                   'map_cache_backcountry', 'map_cache_wirehike', 'map_cache_cave', 'map_cache_teencamp']}
 live = lambda game, f: f'{game}/firewatch_Data/{f}'
 backup = lambda game, f: f'{game}/original-maps-backup/{f}'
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
